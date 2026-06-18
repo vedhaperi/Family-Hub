@@ -1,0 +1,1207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Maddie Runs the House!</title>
+<style>
+:root {
+  --bg: #F5F4F1;
+  --surface: #FFFFFF;
+  --surface2: #F0EFEb;
+  --border: rgba(0,0,0,.07);
+  --border-md: rgba(0,0,0,.12);
+  --text: #1A1A18;
+  --muted: #7A7A74;
+  --hint: #B0AFA9;
+  --green: #1D9E75; --green-bg: #E8F7F2; --green-text: #0A5C42;
+  --blue: #2B7FD4; --blue-bg: #E6F1FB; --blue-text: #0C447C;
+  --amber: #BA7517; --amber-bg: #FDF0D8; --amber-text: #633806;
+  --purple: #534AB7; --purple-bg: #EEEDFE; --purple-text: #3C3489;
+  --coral: #D85A30; --coral-bg: #FAECE7; --coral-text: #712B13;
+  --red-bg: #FCEBEB; --red-text: #791F1F;
+  --r: 12px; --r-sm: 8px;
+}
+@media (prefers-color-scheme:dark){
+  :root{
+    --bg:#16161A;--surface:#222228;--surface2:#2A2A30;
+    --border:rgba(255,255,255,.07);--border-md:rgba(255,255,255,.13);
+    --text:#F0EFEB;--muted:#909088;--hint:#505048;
+    --green-bg:#082A1E;--green-text:#5DCAA5;
+    --blue-bg:#091E35;--blue-text:#85B7EB;
+    --amber-bg:#271A07;--amber-text:#EF9F27;
+    --purple-bg:#18163A;--purple-text:#AFA9EC;
+    --coral-bg:#2A1208;--coral-text:#F0997B;
+    --red-bg:#280C0C;--red-text:#F09595;
+  }
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;font-size:15px;line-height:1.5;min-height:100dvh;-webkit-tap-highlight-color:transparent}
+.app{max-width:680px;margin:0 auto;padding:16px 16px 100px}
+
+/* header */
+.hdr{display:flex;align-items:center;justify-content:space-between;margin-bottom:16px;padding:0 2px}
+.hdr h1{font-size:22px;font-weight:700;letter-spacing:-.4px}
+.hdr .sub{font-size:13px;color:var(--muted);margin-top:1px}
+.icon-btn{width:38px;height:38px;border-radius:50%;border:.5px solid var(--border-md);background:var(--surface);display:flex;align-items:center;justify-content:center;cursor:pointer;color:var(--muted);font-size:18px;transition:background .12s;flex-shrink:0}
+.icon-btn:hover{background:var(--surface2)}
+
+/* bottom nav */
+.nav{position:fixed;bottom:0;left:0;right:0;background:var(--surface);border-top:.5px solid var(--border-md);display:flex;z-index:50;padding-bottom:env(safe-area-inset-bottom)}
+.nav-btn{flex:1;display:flex;flex-direction:column;align-items:center;gap:3px;padding:10px 4px 8px;border:none;background:none;color:var(--hint);font-size:10px;font-weight:500;cursor:pointer;transition:color .12s;letter-spacing:.03em;text-transform:uppercase}
+.nav-btn svg{width:22px;height:22px;stroke:currentColor;stroke-width:1.8;fill:none}
+.nav-btn.active{color:var(--blue)}
+
+/* card */
+.card{background:var(--surface);border:.5px solid var(--border);border-radius:var(--r);margin-bottom:12px;overflow:hidden}
+.card-head{display:flex;align-items:center;gap:8px;padding:12px 14px 10px;border-bottom:.5px solid var(--border)}
+.card-title{font-size:11px;font-weight:600;color:var(--muted);text-transform:uppercase;letter-spacing:.08em;flex:1}
+.badge{font-size:11px;font-weight:600;padding:2px 8px;border-radius:99px;white-space:nowrap}
+.b-green{background:var(--green-bg);color:var(--green-text)}
+.b-blue{background:var(--blue-bg);color:var(--blue-text)}
+.b-amber{background:var(--amber-bg);color:var(--amber-text)}
+.b-purple{background:var(--purple-bg);color:var(--purple-text)}
+.b-coral{background:var(--coral-bg);color:var(--coral-text)}
+
+/* shopping lists */
+.list-tabs{display:flex;gap:6px;padding:12px 14px 10px;overflow-x:auto;border-bottom:.5px solid var(--border)}
+.list-tab{padding:5px 12px;border-radius:99px;border:.5px solid var(--border-md);background:var(--bg);font-size:13px;color:var(--muted);cursor:pointer;white-space:nowrap;transition:all .12s;flex-shrink:0}
+.list-tab.active{background:var(--text);color:var(--bg);border-color:var(--text)}
+.shop-row{display:flex;align-items:center;gap:10px;padding:10px 14px;border-bottom:.5px solid var(--border);cursor:pointer;transition:background .1s}
+.shop-row:last-child{border-bottom:none}
+.shop-row:hover{background:var(--surface2)}
+.shop-qty{font-size:12px;color:var(--muted);min-width:28px;text-align:right;flex-shrink:0}
+.shop-name{flex:1;font-size:14px;font-weight:500}
+.shop-name.got{text-decoration:line-through;color:var(--hint);font-weight:400}
+.shop-cat{font-size:11px;padding:2px 6px;border-radius:99px;background:var(--surface2);color:var(--muted);flex-shrink:0}
+.list-empty{padding:24px 14px;text-align:center;font-size:13px;color:var(--hint)}
+
+/* shopping lists */
+.list-tabs{display:flex;gap:6px;padding:12px 14px 10px;overflow-x:auto;border-bottom:.5px solid var(--border);scrollbar-width:none}
+.list-tabs::-webkit-scrollbar{display:none}
+.list-tab{padding:5px 12px;border-radius:99px;border:.5px solid var(--border-md);background:var(--bg);font-size:13px;color:var(--muted);cursor:pointer;white-space:nowrap;transition:all .12s;flex-shrink:0}
+.list-tab.active{background:var(--text);color:var(--bg);border-color:var(--text)}
+.list-tab-del{font-size:11px;border:none;background:none;color:var(--hint);cursor:pointer;padding:0 2px 0 1px;line-height:1;vertical-align:1px}
+.shop-row{display:flex;align-items:center;gap:10px;padding:10px 14px;border-bottom:.5px solid var(--border);cursor:pointer;transition:background .1s;user-select:none}
+.shop-row:last-child{border-bottom:none}
+.shop-row:hover{background:var(--surface2)}
+.shop-qty{font-size:12px;color:var(--muted);min-width:28px;text-align:right;flex-shrink:0}
+.shop-name{flex:1;font-size:14px;font-weight:500}
+.shop-name.got{text-decoration:line-through;color:var(--hint);font-weight:400}
+.shop-cat{font-size:11px;padding:2px 6px;border-radius:99px;background:var(--surface2);color:var(--muted);flex-shrink:0}
+.list-empty{padding:24px 14px;text-align:center;font-size:13px;color:var(--hint)}
+
+.stat{background:var(--surface);border:.5px solid var(--border);border-radius:var(--r);padding:12px 14px}
+.stat-n{font-size:24px;font-weight:600;letter-spacing:-.5px}
+.stat-l{font-size:12px;color:var(--muted);margin-top:1px}
+.prog-wrap{background:var(--surface);border:.5px solid var(--border);border-radius:var(--r);padding:12px 14px}
+.prog-label{display:flex;justify-content:space-between;font-size:12px;color:var(--muted);margin-bottom:8px}
+.prog-bar{height:6px;background:var(--surface2);border-radius:3px;overflow:hidden}
+.prog-fill{height:100%;background:var(--green);border-radius:3px;transition:width .4s ease}
+
+/* task rows */
+.task-row{display:flex;align-items:center;gap:11px;padding:11px 14px;border-bottom:.5px solid var(--border);cursor:pointer;transition:background .1s;user-select:none}
+.task-row:last-child{border-bottom:none}
+.task-row:hover,.task-row:active{background:var(--surface2)}
+.chk{width:22px;height:22px;border-radius:50%;border:1.5px solid var(--border-md);display:flex;align-items:center;justify-content:center;flex-shrink:0;transition:all .15s}
+.chk.done{background:var(--green);border-color:var(--green)}
+.chk svg{display:none;width:12px;height:12px;stroke:#fff;stroke-width:2.5;fill:none}
+.chk.done svg{display:block}
+.task-info{flex:1;min-width:0}
+.task-name{font-size:14px;font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.task-name.done{color:var(--hint);text-decoration:line-through}
+.task-meta{font-size:11px;color:var(--hint);margin-top:1px}
+.del-btn{width:30px;height:30px;border:none;background:none;color:var(--hint);cursor:pointer;border-radius:var(--r-sm);display:flex;align-items:center;justify-content:center;opacity:0;transition:opacity .12s,background .12s;flex-shrink:0}
+.task-row:hover .del-btn,.task-row:active .del-btn{opacity:1}
+.del-btn:hover{background:var(--red-bg);color:var(--red-text)}
+.del-btn svg{width:14px;height:14px;stroke:currentColor;stroke-width:2;fill:none}
+.empty{padding:14px;font-size:13px;color:var(--hint)}
+.add-row{display:flex;align-items:center;gap:8px;padding:10px 14px;cursor:pointer;color:var(--muted);font-size:13px;transition:color .12s;border-top:.5px solid var(--border)}
+.add-row:hover{color:var(--text)}
+.add-row svg{width:16px;height:16px;stroke:currentColor;stroke-width:2;fill:none;flex-shrink:0}
+
+/* weekly meal planner */
+.meal-week-nav{display:flex;align-items:center;justify-content:space-between;padding:10px 14px 8px;border-bottom:.5px solid var(--border)}
+.meal-week-lbl{font-size:13px;font-weight:600;color:var(--text)}
+.meal-nav-btn{width:30px;height:30px;border:none;background:none;cursor:pointer;color:var(--muted);font-size:18px;display:flex;align-items:center;justify-content:center;border-radius:var(--r-sm)}
+.meal-nav-btn:hover{background:var(--surface2)}
+.meal-day-row{border-bottom:.5px solid var(--border)}
+.meal-day-row:last-child{border-bottom:none}
+.meal-day-head{display:flex;align-items:center;padding:8px 14px 4px;gap:8px}
+.meal-day-name{font-size:11px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.07em;flex:1}
+.meal-day-today{font-size:10px;font-weight:700;padding:1px 7px;border-radius:99px;background:var(--blue-bg);color:var(--blue-text)}
+.meal-slot{display:flex;align-items:center;gap:8px;padding:5px 14px 5px 20px;cursor:pointer;transition:background .1s}
+.meal-slot:hover{background:var(--surface2)}
+.meal-slot-type{font-size:10px;font-weight:600;color:var(--hint);width:54px;flex-shrink:0;text-transform:uppercase;letter-spacing:.05em}
+.meal-slot-name{font-size:13px;flex:1;font-weight:500}
+.meal-slot-name.empty{color:var(--hint);font-weight:400;font-style:italic}
+.meal-edit{width:26px;height:26px;border:none;background:none;color:var(--hint);cursor:pointer;display:flex;align-items:center;justify-content:center;border-radius:var(--r-sm);opacity:0;transition:opacity .1s}
+.meal-slot:hover .meal-edit{opacity:1}
+.meal-edit svg{width:13px;height:13px;stroke:currentColor;stroke-width:2;fill:none}
+
+/* notes */
+.note-list{padding:8px 8px}
+.note-item{display:flex;align-items:flex-start;gap:8px;background:var(--amber-bg);border-radius:var(--r-sm);padding:10px 12px;margin-bottom:6px;cursor:pointer;transition:opacity .12s}
+.note-item:hover{opacity:.8}
+.note-txt{font-size:13px;color:var(--amber-text);flex:1;line-height:1.4}
+.note-del{color:var(--amber-text);opacity:.5;border:none;background:none;cursor:pointer;font-size:16px;line-height:1;padding:0 2px}
+
+/* history */
+.hist-day{margin-bottom:14px}
+.hist-lbl{font-size:11px;font-weight:600;color:var(--muted);text-transform:uppercase;letter-spacing:.07em;padding:0 2px;margin-bottom:6px}
+.hist-row{display:flex;align-items:center;gap:10px;padding:9px 14px;background:var(--surface);border:.5px solid var(--border);border-radius:var(--r-sm);margin-bottom:4px}
+.h-dot{width:8px;height:8px;border-radius:50%;background:var(--green);flex-shrink:0}
+.h-dot.miss{background:var(--border-md)}
+.h-name{font-size:13px;flex:1}
+.h-time{font-size:11px;color:var(--muted)}
+
+/* manage */
+.sec-label{font-size:11px;font-weight:600;color:var(--muted);text-transform:uppercase;letter-spacing:.07em;padding:16px 2px 6px}
+.sec-label:first-child{padding-top:0}
+
+/* due-date chips */
+.due-chip{font-size:11px;font-weight:600;padding:2px 7px;border-radius:99px;white-space:nowrap;flex-shrink:0}
+.due-future{background:var(--blue-bg);color:var(--blue-text)}
+.due-today{background:var(--amber-bg);color:var(--amber-text)}
+.due-overdue{background:var(--red-bg);color:var(--red-text)}
+.due-done{background:var(--green-bg);color:var(--green-text)}
+.task-row.overdue{border-left:2px solid var(--red-text)}
+
+/* sheet */
+.overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:200;justify-content:center}
+.overlay.open{display:flex}
+.overlay.bottom{align-items:flex-end}
+.overlay.center{align-items:center;padding:20px}
+.sheet{background:var(--surface);border:.5px solid var(--border-md);padding:20px 20px;width:100%;max-width:520px}
+.overlay.bottom .sheet{border-radius:20px 20px 0 0;padding-bottom:calc(20px + env(safe-area-inset-bottom))}
+.overlay.center .sheet{border-radius:var(--r);max-width:400px}
+.sheet-handle{width:40px;height:4px;background:var(--border-md);border-radius:2px;margin:0 auto 18px}
+.overlay.center .sheet-handle{display:none}
+.sheet h3{font-size:17px;font-weight:600;margin-bottom:16px}
+.field{margin-bottom:13px}
+.field label{font-size:12px;color:var(--muted);display:block;margin-bottom:5px;font-weight:500}
+.field input,.field select,.field textarea{width:100%;padding:10px 12px;border-radius:var(--r-sm);border:.5px solid var(--border-md);background:var(--bg);color:var(--text);font-size:14px;outline:none;font-family:inherit}
+.field textarea{resize:vertical;min-height:70px}
+.field input:focus,.field select:focus,.field textarea:focus{border-color:var(--blue);box-shadow:0 0 0 3px rgba(43,127,212,.15)}
+.freq-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+.fq{padding:9px;border-radius:var(--r-sm);border:.5px solid var(--border-md);background:var(--bg);font-size:13px;color:var(--muted);cursor:pointer;text-align:center;transition:all .12s}
+.fq.sel{border-color:var(--blue);background:var(--blue-bg);color:var(--blue-text);font-weight:600}
+.sheet-actions{display:flex;gap:8px;margin-top:16px}
+.sheet-actions button{flex:1;padding:12px;border-radius:var(--r-sm);font-size:14px;font-weight:500;cursor:pointer;transition:all .12s}
+.btn-cancel{background:var(--surface2);color:var(--muted);border:.5px solid var(--border-md)}
+.btn-save{background:var(--text);color:var(--bg);border:.5px solid var(--text)}
+.btn-save:active{opacity:.85}
+
+.hidden{display:none!important}
+.view{display:flex;flex-direction:column}
+
+/* today grid */
+.today-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;align-items:start}
+@media(max-width:500px){.today-grid{grid-template-columns:1fr}}
+.today-grid .card{margin-bottom:0}
+.stats-row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-bottom:12px}
+.stats-row .prog-wrap{grid-column:1/-1;margin-bottom:0}
+.cat-icon{font-size:18px;margin-right:2px}
+.cat-count{font-size:11px;font-weight:600;padding:2px 8px;border-radius:99px}
+.cat-cleaning{background:#E8F7F2;color:#0A5C42}
+.cat-laundry{background:#E6F1FB;color:#0C447C}
+.cat-personal{background:#EEEDFE;color:#3C3489}
+.cat-errands{background:#FAEEDA;color:#633806}
+.cat-cooking{background:#FAECE7;color:#712B13}
+.cat-other{background:var(--surface2);color:var(--muted)}
+
+/* person avatars */
+.avatar{width:22px;height:22px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;font-size:10px;font-weight:700;flex-shrink:0;border:1.5px solid var(--surface)}
+.av-1{background:#CECBF6;color:#26215C}
+.av-2{background:#9FE1CB;color:#04342C}
+.av-3{background:#F5C4B3;color:#4A1B0C}
+.av-4{background:#F4C0D1;color:#4B1528}
+.person-filter{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px}
+.pf-btn{display:flex;align-items:center;gap:5px;padding:5px 10px;border-radius:99px;border:.5px solid var(--border-md);background:var(--surface);font-size:12px;font-weight:500;color:var(--muted);cursor:pointer;transition:all .12s}
+.pf-btn.active{background:var(--text);color:var(--bg);border-color:var(--text)}
+
+/* streaks */
+.streak{display:flex;align-items:center;gap:3px;font-size:11px;font-weight:600;color:var(--amber-text);flex-shrink:0}
+.streak-fire{font-size:13px}
+
+/* banner */
+.reminder-banner{background:var(--blue-bg);border:.5px solid var(--blue-text);border-radius:var(--r-sm);padding:10px 14px;margin-bottom:12px;display:flex;align-items:center;gap:10px;font-size:13px;color:var(--blue-text)}
+.reminder-banner b{font-weight:600}
+.banner-x{margin-left:auto;cursor:pointer;font-size:16px;background:none;border:none;color:var(--blue-text);opacity:.6}
+
+/* staple badge */
+.staple-badge{font-size:10px;font-weight:700;padding:1px 5px;border-radius:99px;background:var(--amber-bg);color:var(--amber-text);flex-shrink:0}
+</style>
+</head>
+<body>
+<div class="app">
+
+  <div class="hdr">
+    <div>
+      <h1>Maddie Runs the House!</h1>
+      <div class="sub" id="hdr-date"></div>
+    </div>
+    <button class="icon-btn" onclick="openModal('adhoc')" aria-label="Add task">
+      <svg width="18" height="18" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" fill="none"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+    </button>
+  </div>
+
+  <!-- TODAY -->
+  <div id="view-today" class="view">
+    <!-- Stats bar -->
+    <div class="stats-row">
+      <div class="stat"><div class="stat-n" id="s-due">—</div><div class="stat-l">Due today</div></div>
+      <div class="stat"><div class="stat-n" id="s-adhoc">—</div><div class="stat-l">One-off left</div></div>
+      <div class="stat"><div class="stat-n" id="s-pct">0%</div><div class="stat-l">Complete</div></div>
+      <div class="prog-wrap">
+        <div class="prog-label"><span>Today's progress</span><span id="s-pct-label">0 of 0 done</span></div>
+        <div class="prog-bar"><div class="prog-fill" id="prog-fill" style="width:0%"></div></div>
+      </div>
+    </div>
+
+    <!-- Person filter -->
+    <div class="person-filter" id="person-filter"></div>
+    <!-- Reminder banners -->
+    <div id="reminder-banners"></div>
+    <!-- Category grid -->
+    <div class="today-grid" id="today-grid"></div>
+
+    <!-- One-off tasks -->
+    <div class="card" style="margin-top:0">
+      <div class="card-head"><span class="card-title">One-off tasks</span><span class="badge b-amber" id="badge-adhoc">0 left</span></div>
+      <div id="adhoc-list"></div>
+      <div class="add-row" onclick="openModal('adhoc')">
+        <svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+        Add one-off task
+      </div>
+    </div>
+
+    <!-- Bottom row: today's meals summary + notes side by side -->
+    <div class="today-grid">
+      <div class="card">
+        <div class="card-head">
+          <span class="card-title">Today's meals</span>
+          <button onclick="switchTab('meals',document.getElementById('nav-meals'))" style="font-size:11px;font-weight:600;padding:2px 8px;border-radius:99px;background:var(--blue-bg);color:var(--blue-text);border:none;cursor:pointer">Plan week →</button>
+        </div>
+        <div id="today-meal-summary"></div>
+      </div>
+      <div class="card">
+        <div class="card-head"><span class="card-title">Quick notes</span></div>
+        <div id="note-list" class="note-list"></div>
+        <div class="add-row" onclick="openModal('note')">
+          <svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+          Add note
+        </div>
+      </div>
+    </div>
+  </div>
+
+
+  <!-- MEALS -->
+  <div id="view-meals" class="view hidden">
+    <div class="card">
+      <div class="card-head">
+        <span class="card-title">Meal planner</span>
+        <button class="meal-nav-btn" onclick="mealWeekOffset(-1)" aria-label="Previous week">&#8249;</button>
+        <span class="meal-week-lbl" id="meal-week-lbl" style="font-size:13px;font-weight:600"></span>
+        <button class="meal-nav-btn" onclick="mealWeekOffset(1)" aria-label="Next week">&#8250;</button>
+      </div>
+      <div id="meal-week-body"></div>
+    </div>
+  </div>
+
+  <!-- SHOPPING -->
+  <div id="view-shop" class="view hidden">
+    <div class="card">
+      <div class="card-head">
+        <span class="card-title" id="shop-list-name">Grocery</span>
+        <span class="badge b-green" id="shop-badge">0 left</span>
+      </div>
+      <div class="list-tabs" id="list-tabs"></div>
+      <div id="shop-items"></div>
+      <div id="shop-items-list"></div>
+      <div class="add-row" onclick="openModal('shopitem')">
+        <svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+        Add item
+      </div>
+      <div class="add-row" onclick="restockStaples()" style="color:var(--amber-text)">
+        <svg viewBox="0 0 24 24"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg>
+        Re-add staples to list
+      </div>
+    </div>
+    <div style="display:flex;gap:8px;margin-bottom:12px">
+      <button onclick="openModal('shoplist')" style="flex:1;padding:10px;border-radius:var(--r-sm);border:.5px solid var(--border-md);background:var(--surface);color:var(--muted);font-size:13px;cursor:pointer">+ New list</button>
+      <button onclick="clearGot()" style="flex:1;padding:10px;border-radius:var(--r-sm);border:.5px solid var(--border-md);background:var(--surface);color:var(--muted);font-size:13px;cursor:pointer">Clear checked</button>
+    </div>
+    <div style="display:flex;gap:8px;margin-bottom:12px">
+      <button onclick="toggleShopHistory()" id="btn-shop-hist" style="flex:1;padding:10px;border-radius:var(--r-sm);border:.5px solid var(--border-md);background:var(--surface);color:var(--muted);font-size:13px;cursor:pointer">Show purchase history</button>
+    </div>
+    <div id="shop-hist-panel" style="display:none">
+      <div class="card">
+        <div class="card-head">
+          <span class="card-title">Purchase history</span>
+          <span class="badge b-purple" id="shop-hist-weeks">by week</span>
+        </div>
+        <div id="shop-hist-body"><div class="list-empty">No purchase history yet</div></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- HISTORY -->
+  <div id="view-history" class="view hidden"></div>
+
+  <!-- MANAGE -->
+  <div id="view-manage" class="view hidden">
+    <div class="sec-label">People</div>
+    <div class="card">
+      <div id="people-list"></div>
+      <div class="add-row" onclick="openModal('newperson')">
+        <svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+        Add person
+      </div>
+    </div>
+    <div class="sec-label">Categories</div>
+    <div class="card">
+      <div id="cat-list"></div>
+      <div class="add-row" onclick="openModal('newcat')">
+        <svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+        Add category
+      </div>
+    </div>
+    <div class="sec-label">Recurring tasks</div>
+    <div class="card">
+      <div id="rec-list"></div>
+      <div class="add-row" onclick="openModal('recurring')">
+        <svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+        Add recurring task
+      </div>
+    </div>
+
+    <div class="sec-label">Settings</div>
+    <div class="card">
+      <div class="task-row" onclick="clearDone()">
+        <div class="task-info"><div class="task-name">Clear completed one-off tasks</div><div class="task-meta">Remove all checked one-offs</div></div>
+      </div>
+      <div class="task-row" onclick="resetToday()">
+        <div class="task-info"><div class="task-name">Reset today's checks</div><div class="task-meta">Uncheck all recurring tasks for today</div></div>
+      </div>
+      <div class="task-row" onclick="exportData()">
+        <div class="task-info"><div class="task-name">Export data</div><div class="task-meta">Download your data as JSON</div></div>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<!-- Bottom nav -->
+<nav class="nav">
+  <button class="nav-btn active" id="nav-today" onclick="switchTab('today',this)">
+    <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
+    Today
+  </button>
+  <button class="nav-btn" id="nav-meals" onclick="switchTab('meals',this)">
+    <svg viewBox="0 0 24 24"><path d="M18 8h1a4 4 0 0 1 0 8h-1"/><path d="M2 8h16v9a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4V8z"/><line x1="6" y1="1" x2="6" y2="4"/><line x1="10" y1="1" x2="10" y2="4"/><line x1="14" y1="1" x2="14" y2="4"/></svg>
+    Meals
+  </button>
+  <button class="nav-btn" id="nav-shop" onclick="switchTab('shop',this)">
+    <svg viewBox="0 0 24 24"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+    Shopping
+  </button>
+  <button class="nav-btn" id="nav-history" onclick="switchTab('history',this)">
+    <svg viewBox="0 0 24 24"><polyline points="12 8 12 12 14 14"/><path d="M3.05 11a9 9 0 1 0 .5-4"/><polyline points="3 3 3 7 7 7"/></svg>
+    History
+  </button>
+  <button class="nav-btn" id="nav-manage" onclick="switchTab('manage',this)">
+    <svg viewBox="0 0 24 24"><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+    Manage
+  </button>
+</nav>
+
+<!-- Sheet -->
+<div class="overlay" id="overlay" onclick="maybeClose(event)">
+  <div class="sheet" id="sheet">
+    <div class="sheet-handle"></div>
+    <h3 id="sheet-title">Add task</h3>
+    <div id="sheet-body"></div>
+    <div class="sheet-actions">
+      <button class="btn-cancel" onclick="closeSheet()">Cancel</button>
+      <button class="btn-save" id="sheet-save" onclick="saveSheet()">Save</button>
+    </div>
+  </div>
+</div>
+
+<script>
+const KEY = 'familyhub_v2';
+const FREQ = {daily:'Daily',weekdays:'Weekdays',weekly:'Weekly',biweekly:'Biweekly',monthly:'Monthly',custom:'Custom'};
+const FREQ_BADGE = {daily:'b-green',weekdays:'b-blue',weekly:'b-purple',biweekly:'b-purple',monthly:'b-amber',custom:'b-amber'};
+const DAYS_SHORT = ['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
+
+// ---- date chip helpers ----
+function dueDiff(dateStr){
+  if(!dateStr) return null;
+  const d = new Date(dateStr+'T00:00:00'); d.setHours(0,0,0,0);
+  return Math.round((d-TODAY)/86400000);
+}
+function dueDateChip(dateStr, done){
+  if(!dateStr) return '';
+  const diff = dueDiff(dateStr);
+  if(done) return `<span class="due-chip due-done">Done</span>`;
+  if(diff<0) return `<span class="due-chip due-overdue">Overdue ${Math.abs(diff)}d</span>`;
+  if(diff===0) return `<span class="due-chip due-today">Due today</span>`;
+  if(diff===1) return `<span class="due-chip due-future">Due tomorrow</span>`;
+  return `<span class="due-chip due-future">Due in ${diff}d</span>`;
+}
+function endDateChip(dateStr){
+  if(!dateStr) return '';
+  const diff = dueDiff(dateStr);
+  if(diff<0) return `<span class="due-chip due-overdue">Ended</span>`;
+  if(diff===0) return `<span class="due-chip due-today">Ends today</span>`;
+  if(diff<=7) return `<span class="due-chip due-future">Ends in ${diff}d</span>`;
+  return `<span class="due-chip due-future">Until ${new Date(dateStr+'T12:00:00').toLocaleDateString('en-US',{month:'short',day:'numeric'})}</span>`;
+}
+function isExpired(t){
+  if(!t.endDate) return false;
+  return dueDiff(t.endDate) < 0;
+}
+
+function dflt(){
+  return {
+    recurring:[
+      {id:1,name:'Morning workout',freq:'daily',days:null,lastDone:null,cat:'Personal',person:'p1'},
+      {id:2,name:'Take vitamins',freq:'daily',days:null,lastDone:null,cat:'Personal',person:'p1'},
+      {id:3,name:'Clean kitchen',freq:'weekly',days:null,lastDone:null,cat:'Cleaning',person:'p2'},
+      {id:4,name:'Vacuum floors',freq:'biweekly',days:null,lastDone:null,cat:'Cleaning',person:'p1'},
+      {id:5,name:'Pay bills',freq:'monthly',days:null,lastDone:null,cat:'Errands',person:'p2'},
+    ],
+    adhoc:[
+      {id:101,name:'Call the dentist',done:false,created:new Date().toISOString()},
+    ],
+    weekMeals:{},
+    notes:[],
+    history:[],
+    lists:[
+      {id:'l1',name:'Grocery',items:[
+        {id:'i1',name:'Milk',qty:'1 gal',cat:'Dairy',got:false,staple:true},
+        {id:'i2',name:'Eggs',qty:'12',cat:'Dairy',got:false,staple:true},
+        {id:'i3',name:'Bread',qty:'1 loaf',cat:'Bakery',got:false,staple:true},
+      ]},
+      {id:'l2',name:'Pharmacy',items:[]}
+    ],
+    activeList:'l1',
+    cats:null,
+    people:[
+      {id:'p1',name:'Maddie',initials:'M',color:0},
+      {id:'p2',name:'Partner',initials:'P',color:1},
+    ],
+    nextId:200
+  };
+}
+
+let DB = (() => { try{ const d=JSON.parse(localStorage.getItem(KEY)); return d||dflt(); }catch(e){return dflt();} })();
+function persist(){ localStorage.setItem(KEY,JSON.stringify(DB)); }
+
+const NOW = new Date();
+const TODAY = new Date(NOW); TODAY.setHours(0,0,0,0);
+const todayKey = TODAY.toISOString().split('T')[0];
+
+document.getElementById('hdr-date').textContent = NOW.toLocaleDateString('en-US',{weekday:'long',month:'long',day:'numeric'});
+
+
+// ---- due logic ----
+function isDue(t){
+  const dow = TODAY.getDay();
+  if(t.freq==='daily') return true;
+  if(t.freq==='weekdays') return dow>=1&&dow<=5;
+  if(!t.lastDone) return true;
+  const ld = new Date(t.lastDone); ld.setHours(0,0,0,0);
+  const ms = TODAY - ld;
+  if(t.freq==='weekly') return ms>=7*86400000;
+  if(t.freq==='biweekly') return ms>=14*86400000;
+  if(t.freq==='monthly'){ const d=new Date(t.lastDone); return d.getMonth()!==TODAY.getMonth()||d.getFullYear()!==TODAY.getFullYear(); }
+  if(t.freq==='custom'&&t.days) return ms>=t.days*86400000;
+  return true;
+}
+function doneToday(t){ if(!t.lastDone) return false; const d=new Date(t.lastDone);d.setHours(0,0,0,0); return d.getTime()===TODAY.getTime(); }
+
+// ---- SVG check ----
+const CHK = `<svg viewBox="0 0 12 10"><polyline points="1,5 4,9 11,1"/></svg>`;
+const DEL_SVG = `<svg viewBox="0 0 24 24"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14H6L5 6"/><path d="M10 11v6M14 11v6"/><path d="M9 6V4h6v2"/></svg>`;
+const EDIT_SVG = `<svg viewBox="0 0 24 24"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>`;
+
+function esc(s){ return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
+
+
+// ---- people helpers ----
+const AV_COLORS=['av-1','av-2','av-3','av-4'];
+function getPeople(){ return (DB.people&&DB.people.length)?DB.people:[{id:'p1',name:'Maddie',initials:'M',color:0}]; }
+function personById(id){ return getPeople().find(p=>p.id===id); }
+function avatarHtml(personId,size){
+  const p=personById(personId); if(!p) return '';
+  const sz=size||22;
+  return `<span class="avatar ${AV_COLORS[p.color%4]}" style="width:${sz}px;height:${sz}px;font-size:${Math.round(sz*0.45)}px" title="${esc(p.name)}">${esc(p.initials||p.name[0])}</span>`;
+}
+
+// ---- streak helpers ----
+function calcStreak(t){
+  if(!t.lastDone) return 0;
+  // walk back through history entries for this task
+  const entries = DB.history.filter(h=>h.name===t.name).map(h=>h.date).sort((a,b)=>b.localeCompare(a));
+  if(!entries.length) return 0;
+  let streak=0; let check=new Date(TODAY);
+  // if done today count from today, else from yesterday
+  const lastDoneDate=new Date(t.lastDone); lastDoneDate.setHours(0,0,0,0);
+  if(lastDoneDate.getTime()!==TODAY.getTime()) check.setDate(check.getDate()-1);
+  const seen=new Set(entries);
+  while(true){
+    const k=check.toISOString().split('T')[0];
+    if(!seen.has(k)) break;
+    streak++; check.setDate(check.getDate()-1);
+    if(streak>365) break;
+  }
+  return streak;
+}
+function streakHtml(t){
+  const s=calcStreak(t); if(s<2) return '';
+  return `<span class="streak"><span class="streak-fire">🔥</span>${s}</span>`;
+}
+
+// ---- reminder banners ----
+let _bannersDismissed=new Set();
+function renderBanners(){
+  const el=document.getElementById('reminder-banners'); if(!el) return;
+  const due=DB.recurring.filter(t=>isDue(t)&&!isExpired(t)&&t.reminder&&!doneToday(t)&&!_bannersDismissed.has(t.id));
+  el.innerHTML=due.map(t=>`
+    <div class="reminder-banner">
+      <span>⏰</span>
+      <span><b>${esc(t.name)}</b> — reminder set for ${t.reminder}</span>
+      <button class="banner-x" onclick="dismissBanner(${t.id})">✕</button>
+    </div>`).join('');
+}
+function dismissBanner(id){ _bannersDismissed.add(id); renderBanners(); }
+
+// ---- person filter ----
+let _filterPerson='all';
+function renderPersonFilter(){
+  const el=document.getElementById('person-filter'); if(!el) return;
+  const people=getPeople();
+  el.innerHTML=`<button class="pf-btn ${_filterPerson==='all'?'active':''}" onclick="setFilter('all')">Everyone</button>`+
+    people.map(p=>`<button class="pf-btn ${_filterPerson===p.id?'active':''}" onclick="setFilter('${p.id}')">
+      <span class="avatar ${AV_COLORS[p.color%4]}" style="width:18px;height:18px;font-size:8px">${esc(p.initials||p.name[0])}</span>
+      ${esc(p.name)}</button>`).join('');
+}
+function setFilter(id){ _filterPerson=id; renderToday(); }
+
+// ---- staples ----
+function restockStaples(){
+  if(!DB.lists) return;
+  const list=DB.lists.find(l=>l.id===DB.activeList); if(!list) return;
+  const staples=list.items.filter(i=>i.staple);
+  let added=0;
+  staples.forEach(s=>{
+    if(!list.items.find(i=>i.id!==s.id&&i.name===s.name&&!i.got)){
+      // just uncheck it
+      s.got=false; added++;
+    }
+  });
+  persist(); renderShop();
+  if(!added) alert('Staples are already on the list!');
+}
+
+// ---- category config ----
+const DEFAULT_CATS = [
+  {key:'Cleaning', icon:'🧹'},
+  {key:'Laundry',  icon:'👕'},
+  {key:'Personal', icon:'🪥'},
+  {key:'Cooking',  icon:'🍳'},
+  {key:'Errands',  icon:'🛒'},
+  {key:'Other',    icon:'📋'},
+];
+function getCats(){ return DB.cats && DB.cats.length ? DB.cats : DEFAULT_CATS; }
+function catBadge(key){
+  const map={Cleaning:'cat-cleaning',Laundry:'cat-laundry',Personal:'cat-personal',Cooking:'cat-cooking',Errands:'cat-errands',Other:'cat-other'};
+  return map[key]||'cat-other';
+}
+
+// ---- render today ----
+function renderToday(){
+  const due = DB.recurring.filter(t=>isDue(t)&&!isExpired(t));
+  const done = due.filter(doneToday).length;
+  const adhocLeft = DB.adhoc.filter(a=>!a.done).length;
+  const pct = due.length ? Math.round(done/due.length*100) : 0;
+
+  document.getElementById('s-due').textContent = due.length-done;
+  document.getElementById('s-adhoc').textContent = adhocLeft;
+  document.getElementById('s-pct').textContent = pct+'%';
+  document.getElementById('prog-fill').style.width = pct+'%';
+  document.getElementById('s-pct-label').textContent = done+' of '+due.length+' done';
+  document.getElementById('badge-adhoc').textContent = adhocLeft+' left';
+
+  // group by category
+  const byCat = {};
+  getCats().forEach(c=>{ byCat[c.key]=[]; });
+  due.forEach(t=>{ const k=t.cat||'Other'; if(!byCat[k]) byCat[k]=[]; byCat[k].push(t); });
+
+  // build category cards — only show cats that have tasks
+  const grid = document.getElementById('today-grid');
+  const activeCats = getCats().filter(c=>byCat[c.key]&&byCat[c.key].length>0);
+  if(!activeCats.length){
+    grid.innerHTML='<div class="card" style="grid-column:1/-1"><div class="empty">Nothing due today 🎉</div></div>';
+  } else {
+    grid.innerHTML = activeCats.map(c=>{
+      const tasks = byCat[c.key];
+      const catDone = tasks.filter(doneToday).length;
+      return `<div class="card">
+        <div class="card-head">
+          <span class="cat-icon">${c.icon}</span>
+          <span class="card-title">${c.key}</span>
+          <span class="cat-count ${catBadge(c.key)}">${catDone}/${tasks.length}</span>
+        </div>
+        ${tasks.map(t=>`
+          <div class="task-row" onclick="toggleRec(${t.id})">
+            <div class="chk ${doneToday(t)?'done':''}">${CHK}</div>
+            <div class="task-info">
+              <div class="task-name ${doneToday(t)?'done':''}">${esc(t.name)}</div>
+              <div class="task-meta">${FREQ[t.freq]||'Every '+t.days+' days'}${t.cat?' · '+t.cat:''}</div>
+            </div>
+            ${endDateChip(t.endDate)}
+          </div>`).join('')}
+      </div>`;
+    }).join('');
+  }
+
+  const al = document.getElementById('adhoc-list');
+  al.innerHTML = DB.adhoc.length ? DB.adhoc.map(a=>{
+    const overdue = !a.done && a.dueDate && dueDiff(a.dueDate)<0;
+    return `<div class="task-row${overdue?' overdue':''}" onclick="toggleAdhoc(${a.id})">
+      <div class="chk ${a.done?'done':''}">${CHK}</div>
+      <div class="task-info">
+        <div class="task-name ${a.done?'done':''}">${esc(a.name)}</div>
+        <div class="task-meta">One-off</div>
+      </div>
+      ${dueDateChip(a.dueDate,a.done)}
+      <button class="del-btn" onclick="delAdhoc(event,${a.id})" aria-label="Delete">${DEL_SVG}</button>
+    </div>`;
+  }).join('') : '<div class="empty">No one-off tasks</div>';
+
+  renderTodayMealSummary();
+
+  // notes
+  const nl = document.getElementById('note-list');
+  nl.innerHTML = DB.notes.length ? DB.notes.map((n,i)=>`
+    <div class="note-item">
+      <div class="note-txt">${esc(n.text)}</div>
+      <button class="note-del" onclick="delNote(event,${i})">✕</button>
+    </div>`).join('') : '<div style="padding:4px 6px 6px;font-size:13px;color:var(--hint)">No notes yet</div>';
+}
+
+// ---- render history ----
+function renderHistory(){
+  const hv = document.getElementById('view-history');
+  const days = [];
+  for(let i=0;i<7;i++){ const d=new Date(TODAY); d.setDate(d.getDate()-i); days.push(d.toISOString().split('T')[0]); }
+  const byDay = {}; days.forEach(dk=>{ byDay[dk]=[]; });
+  DB.history.forEach(h=>{ if(byDay[h.date]!==undefined) byDay[h.date].push(h); });
+  hv.innerHTML = days.map(dk=>{
+    const lbl = dk===todayKey ? 'Today' : new Date(dk+'T12:00:00').toLocaleDateString('en-US',{weekday:'long',month:'short',day:'numeric'});
+    const entries = byDay[dk];
+    return `<div class="hist-day">
+      <div class="hist-lbl">${lbl}</div>
+      ${entries.length ? entries.map(e=>`
+        <div class="hist-row">
+          <div class="h-dot"></div>
+          <div class="h-name">${esc(e.name)}</div>
+          <div class="h-time">${e.time}</div>
+        </div>`).join('') : '<div class="hist-row"><div class="h-dot miss"></div><div class="h-name" style="color:var(--hint)">Nothing recorded</div></div>'}
+    </div>`;
+  }).join('');
+}
+
+// ---- render manage ----
+function renderManage(){
+  // people
+  if(!DB.people) DB.people=[];
+  const pl=document.getElementById('people-list');
+  if(pl){
+    pl.innerHTML=DB.people.map((p,i)=>`
+      <div class="task-row">
+        ${avatarHtml(p.id,28)}
+        <div class="task-info"><div class="task-name">${esc(p.name)}</div></div>
+        <button class="del-btn" style="opacity:1" onclick="deletePerson(event,'${p.id}')" aria-label="Delete">${DEL_SVG}</button>
+      </div>`).join('')||'<div class="empty">No people added yet</div>';
+  }
+  // categories
+  const cats = getCats();
+  const catList = document.getElementById('cat-list');
+  if(catList){
+    catList.innerHTML = cats.map((c,i)=>`
+      <div class="task-row">
+        <span style="font-size:20px;flex-shrink:0">${c.icon}</span>
+        <div class="task-info"><div class="task-name">${esc(c.key)}</div></div>
+        ${i>=DEFAULT_CATS.length?`<button class="del-btn" style="opacity:1" onclick="deleteCat(${i})" aria-label="Delete">${DEL_SVG}</button>`:'<span style="font-size:11px;color:var(--hint);padding:0 4px">built-in</span>'}
+      </div>`).join('');
+  }
+  const active = DB.recurring.filter(t=>!isExpired(t));
+  const expired = DB.recurring.filter(t=>isExpired(t));
+  let html = active.length ? active.map(t=>`
+    <div class="task-row">
+      <div class="task-info">
+        <div class="task-name">${esc(t.name)}</div>
+        <div class="task-meta">${FREQ[t.freq]||'Every '+t.days+' days'}${t.cat?' · '+t.cat:''}</div>
+      </div>
+      ${endDateChip(t.endDate)}
+      <span class="badge ${FREQ_BADGE[t.freq]||'b-amber'}" style="margin-left:4px">${FREQ[t.freq]||t.days+'d'}</span>
+      <button class="del-btn" onclick="delRec(event,${t.id})" aria-label="Delete">${DEL_SVG}</button>
+    </div>`).join('') : '<div class="empty">No active recurring tasks</div>';
+  if(expired.length){
+    html += `<div style="padding:10px 14px 4px;font-size:11px;font-weight:600;color:var(--hint);text-transform:uppercase;letter-spacing:.07em;border-top:.5px solid var(--border)">Ended</div>`;
+    html += expired.map(t=>`
+      <div class="task-row" style="opacity:.5">
+        <div class="task-info">
+          <div class="task-name">${esc(t.name)}</div>
+          <div class="task-meta">${FREQ[t.freq]||'Every '+t.days+' days'}${t.cat?' · '+t.cat:''}</div>
+        </div>
+        <span class="due-chip due-overdue">Ended</span>
+        <button class="del-btn" onclick="delRec(event,${t.id})" aria-label="Delete">${DEL_SVG}</button>
+      </div>`).join('');
+  }
+  document.getElementById('rec-list').innerHTML = html;
+
+
+}
+
+function renderShop(){
+  if(!DB.lists||!DB.lists.length) DB.lists=[{id:'l1',name:'Grocery',items:[]}];
+  if(!DB.activeList||!DB.lists.find(l=>l.id===DB.activeList)) DB.activeList=DB.lists[0].id;
+  const list=DB.lists.find(l=>l.id===DB.activeList);
+  document.getElementById('shop-list-name').textContent=list.name;
+  const left=list.items.filter(i=>!i.got).length;
+  document.getElementById('shop-badge').textContent=left+' left';
+  document.getElementById('list-tabs').innerHTML=DB.lists.map(l=>`
+    <span class="list-tab ${l.id===DB.activeList?'active':''}" onclick="setActiveList('${l.id}')">${esc(l.name)}</span>
+    <button class="list-tab-del" onclick="deleteList(event,'${l.id}')" aria-label="Delete list">✕</button>
+  `).join('');
+  const unchecked=list.items.filter(i=>!i.got);
+  const checked=list.items.filter(i=>i.got);
+  const sorted=[...unchecked,...checked];
+  if(!sorted.length){
+    (document.getElementById('shop-items')||document.getElementById('shop-items-list')).innerHTML='<div class="list-empty">List is empty — add your first item below</div>';
+    return;
+  }
+  (document.getElementById('shop-items')||document.getElementById('shop-items-list')).innerHTML=sorted.map(item=>`
+    <div class="shop-row" onclick="toggleGot('${list.id}','${item.id}')">
+      <div class="chk ${item.got?'done':''}">${CHK}</div>
+      <div class="shop-name ${item.got?'got':''}">${esc(item.name)}</div>
+      ${item.staple?'<span class="staple-badge">staple</span>':''}
+      ${item.qty?`<div class="shop-qty">${esc(item.qty)}</div>`:''}
+      ${item.cat?`<div class="shop-cat">${esc(item.cat)}</div>`:''}
+      <button class="del-btn" onclick="delShopItem(event,'${list.id}','${item.id}')" aria-label="Delete">${DEL_SVG}</button>
+    </div>`).join('');
+}
+function setActiveList(id){if(!DB.lists.find(l=>l.id===id))return;DB.activeList=id;persist();renderShop();}
+function deleteList(e,id){
+  e.stopPropagation();
+  if(DB.lists.length<=1){return;}
+  DB.lists=DB.lists.filter(l=>l.id!==id);
+  if(DB.activeList===id) DB.activeList=DB.lists[0].id;
+  persist();renderShop();
+}
+function toggleGot(lid,iid){
+  const list=DB.lists.find(l=>l.id===lid);if(!list)return;
+  const item=list.items.find(i=>i.id===iid);if(!item)return;
+  item.got=!item.got;
+  if(!DB.shopHistory) DB.shopHistory=[];
+  if(item.got){
+    DB.shopHistory.push({
+      name:item.name, qty:item.qty||'', cat:item.cat||'',
+      list:list.name, date:todayKey,
+      week:getWeekKey(new Date()),
+      time:new Date().toLocaleTimeString('en-US',{hour:'numeric',minute:'2-digit'})
+    });
+  } else {
+    DB.shopHistory=DB.shopHistory.filter(h=>!(h.name===item.name&&h.date===todayKey&&h.list===list.name));
+  }
+  persist();renderShop();
+}
+function getWeekKey(d){
+  const tmp=new Date(d); tmp.setHours(0,0,0,0);
+  tmp.setDate(tmp.getDate()-tmp.getDay());
+  return tmp.toISOString().split('T')[0];
+}
+function weekLabel(wk){
+  const s=new Date(wk+'T12:00:00');
+  const e=new Date(s); e.setDate(e.getDate()+6);
+  const fmt=d=>d.toLocaleDateString('en-US',{month:'short',day:'numeric'});
+  return fmt(s)+' – '+fmt(e);
+}
+function delShopItem(e,lid,iid){
+  e.stopPropagation();
+  const list=DB.lists.find(l=>l.id===lid);if(!list)return;
+  list.items=list.items.filter(i=>i.id!==iid);persist();renderShop();
+}
+function clearGot(){
+  const list=DB.lists.find(l=>l.id===DB.activeList);if(!list)return;
+  list.items=list.items.filter(i=>!i.got);persist();renderShop();
+}
+
+function toggleShopHistory(){
+  const panel=document.getElementById('shop-hist-panel');
+  const btn=document.getElementById('btn-shop-hist');
+  const visible=panel.style.display!=='none';
+  panel.style.display=visible?'none':'block';
+  btn.textContent=visible?'Show purchase history':'Hide purchase history';
+  if(!visible) renderShopHistory();
+}
+function renderShopHistory(){
+  if(!DB.shopHistory||!DB.shopHistory.length){
+    document.getElementById('shop-hist-body').innerHTML='<div class="list-empty">No items checked off yet — tick items as you shop to build your history</div>';
+    return;
+  }
+  const byWeek={};
+  DB.shopHistory.forEach(h=>{
+    const wk=h.week||getWeekKey(new Date(h.date+'T12:00:00'));
+    if(!byWeek[wk]) byWeek[wk]=[];
+    byWeek[wk].push(h);
+  });
+  const weeks=Object.keys(byWeek).sort((a,b)=>b.localeCompare(a));
+  document.getElementById('shop-hist-weeks').textContent=weeks.length+' week'+(weeks.length===1?'':'s');
+  document.getElementById('shop-hist-body').innerHTML=weeks.map(wk=>{
+    const items=byWeek[wk];
+    const byList={};
+    items.forEach(i=>{ if(!byList[i.list]) byList[i.list]=[]; byList[i.list].push(i); });
+    return `<div style="border-bottom:.5px solid var(--border);padding:12px 14px">
+      <div style="font-size:12px;font-weight:600;color:var(--muted);text-transform:uppercase;letter-spacing:.06em;margin-bottom:8px">${weekLabel(wk)}</div>
+      ${Object.entries(byList).map(([listName,its])=>`
+        <div style="margin-bottom:8px">
+          <div style="font-size:11px;color:var(--hint);margin-bottom:4px">${esc(listName)}</div>
+          ${its.map(i=>`
+            <div style="display:flex;align-items:center;gap:8px;padding:5px 0;border-bottom:.5px solid var(--border)">
+              <div style="width:8px;height:8px;border-radius:50%;background:var(--green);flex-shrink:0"></div>
+              <div style="flex:1;font-size:13px;font-weight:500">${esc(i.name)}</div>
+              ${i.qty?`<div style="font-size:12px;color:var(--muted)">${esc(i.qty)}</div>`:''}
+              ${i.cat?`<div class="shop-cat">${esc(i.cat)}</div>`:''}
+            </div>`).join('')}
+        </div>`).join('')}
+    </div>`;
+  }).join('');
+}
+
+
+// ---- weekly meal planner ----
+const MEAL_SLOTS = ['Breakfast','Lunch','Dinner','Snack'];
+const WEEK_DAYS  = ['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
+let _mealWeekDelta = 0;
+
+function getWeekStart(delta){
+  const d = new Date(TODAY);
+  d.setDate(d.getDate() - d.getDay() + delta*7);
+  return d;
+}
+function mealWeekOffset(d){ _mealWeekDelta+=d; renderMealPlanner(); }
+
+function mealKey(date, slot){
+  return date.toISOString().split('T')[0]+'|'+slot;
+}
+
+function renderTodayMealSummary(){
+  const el = document.getElementById('today-meal-summary');
+  if(!el) return;
+  if(!DB.weekMeals) DB.weekMeals={};
+  const SLOTS = ['Breakfast','Lunch','Dinner','Snack'];
+  const rows = SLOTS.map(slot=>{
+    const key = todayKey+'|'+slot;
+    const val = DB.weekMeals[key]||'';
+    return `<div class="meal-slot" onclick="switchTab('meals',document.getElementById('nav-meals'));setTimeout(()=>openMealEdit('${key}','${slot}'),50)">
+      <span class="meal-slot-type">${slot}</span>
+      <span class="meal-slot-name ${val?'':'empty'}">${val?esc(val):'Tap to plan…'}</span>
+      <button class="meal-edit" aria-label="Edit">${EDIT_SVG}</button>
+    </div>`;
+  }).join('');
+  el.innerHTML = rows;
+}
+
+function renderMealPlanner(){
+  const el = document.getElementById('meal-week-body');
+  const lblEl = document.getElementById('meal-week-lbl');
+  if(!el) return;
+  if(!DB.weekMeals) DB.weekMeals={};
+
+  const ws = getWeekStart(_mealWeekDelta);
+  const we = new Date(ws); we.setDate(we.getDate()+6);
+  const fmt = d => d.toLocaleDateString('en-US',{month:'short',day:'numeric'});
+  if(lblEl) lblEl.textContent = fmt(ws)+' – '+fmt(we);
+
+  let html2='';
+  for(let i=0;i<7;i++){
+    const d = new Date(ws); d.setDate(ws.getDate()+i);
+    const dk = d.toISOString().split('T')[0];
+    const isToday = dk === todayKey;
+    html2 += `<div class="meal-day-row">
+      <div class="meal-day-head">
+        <span class="meal-day-name">${WEEK_DAYS[d.getDay()]}</span>
+        <span style="font-size:11px;color:var(--hint)">${fmt(d)}</span>
+        ${isToday?'<span class="meal-day-today">Today</span>':''}
+      </div>`;
+    MEAL_SLOTS.forEach(slot=>{
+      const key = dk+'|'+slot;
+      const val = DB.weekMeals[key]||'';
+      html2+=`<div class="meal-slot" onclick="openMealEdit('${key}','${slot}')">
+        <span class="meal-slot-type">${slot}</span>
+        <span class="meal-slot-name ${val?'':'empty'}">${val?esc(val):'Tap to set…'}</span>
+        <button class="meal-edit" aria-label="Edit ${slot}">${EDIT_SVG}</button>
+      </div>`;
+    });
+    html2+='</div>';
+  }
+  el.innerHTML=html2;
+}
+
+function renderAll(){
+  renderToday();
+  if(currentTab==='meals') renderMealPlanner();
+  if(currentTab==='shop') renderShop();
+  if(currentTab==='history') renderHistory();
+  if(currentTab==='manage') renderManage();
+}
+
+// ---- actions ----
+function logHistory(name){ DB.history.push({name,date:todayKey,time:new Date().toLocaleTimeString('en-US',{hour:'numeric',minute:'2-digit'})}); }
+
+function toggleRec(id){
+  const t = DB.recurring.find(r=>r.id===id); if(!t) return;
+  if(doneToday(t)){
+    t.lastDone=null;
+    DB.history = DB.history.filter(h=>!(h.name===t.name&&h.date===todayKey));
+  } else {
+    t.lastDone = new Date().toISOString();
+    logHistory(t.name);
+  }
+  persist(); renderAll();
+}
+function toggleAdhoc(id){
+  const a = DB.adhoc.find(x=>x.id===id); if(!a) return;
+  a.done=!a.done;
+  if(a.done) logHistory(a.name+' (one-off)');
+  else DB.history=DB.history.filter(h=>!(h.name===a.name+' (one-off)'&&h.date===todayKey));
+  persist(); renderAll();
+}
+function delAdhoc(e,id){ e.stopPropagation(); DB.adhoc=DB.adhoc.filter(x=>x.id!==id); persist(); renderAll(); }
+function delRec(e,id){ e.stopPropagation(); DB.recurring=DB.recurring.filter(x=>x.id!==id); persist(); renderAll(); }
+function delNote(e,i){ e.stopPropagation(); DB.notes.splice(i,1); persist(); renderAll(); }
+function deletePerson(e,id){
+  e.stopPropagation();
+  DB.people=(DB.people||[]).filter(p=>p.id!==id);
+  // unassign tasks that had this person
+  DB.recurring.forEach(t=>{ if(t.person===id) t.person=null; });
+  persist(); renderManage(); renderToday();
+}
+function deleteCat(i){
+  if(!DB.cats) DB.cats=[...DEFAULT_CATS];
+  DB.cats.splice(i,1);
+  persist(); renderManage(); renderToday();
+}
+function clearDone(){ DB.adhoc=DB.adhoc.filter(a=>!a.done); persist(); renderAll(); }
+function resetToday(){ DB.recurring.forEach(t=>{ if(doneToday(t)) t.lastDone=null; }); persist(); renderAll(); }
+function exportData(){
+  const b = new Blob([JSON.stringify(DB,null,2)],{type:'application/json'});
+  const a = document.createElement('a'); a.href=URL.createObjectURL(b); a.download='familyhub-backup.json'; a.click();
+}
+
+// ---- tab ----
+let currentTab = 'today';
+function switchTab(tab,el){
+  currentTab=tab;
+  document.querySelectorAll('.nav-btn').forEach(b=>b.classList.remove('active'));
+  el.classList.add('active');
+  ['today','meals','shop','history','manage'].forEach(v=>{
+    document.getElementById('view-'+v).classList.toggle('hidden',v!==tab);
+  });
+  if(tab==='history') renderHistory();
+  if(tab==='manage') renderManage();
+  if(tab==='shop') renderShop();
+  if(tab==='meals') renderMealPlanner();
+}
+
+// ---- sheet ----
+let sheetMode = '';
+let selF = 'daily';
+let selC = 'Cleaning';
+let selPersonId = '';
+let selPColor_ = 0;
+
+function openModal(mode){
+  sheetMode=mode;
+  const titles={adhoc:'Add one-off task',recurring:'Add recurring task',note:'Add note',meal:'Edit meal',shopitem:'Add item',shoplist:'New list',newcat:'New category',newperson:'Add person'};
+  document.getElementById('sheet-title').textContent = titles[mode]||'Add';
+  let body='';
+  const todayISO = new Date().toISOString().split('T')[0];
+  if(mode==='adhoc'){
+    body=`<div class="field"><label>Task name</label><input type="text" id="m-name" placeholder="e.g. Pick up dry cleaning" autocomplete="off"></div>
+    <div class="field"><label>Due date <span style="color:var(--hint);font-weight:400">(optional)</span></label><input type="date" id="m-duedate" min="${todayISO}"></div>`;
+  } else if(mode==='recurring'){
+    body=`<div class="field"><label>Task name</label><input type="text" id="m-name" placeholder="e.g. Take vitamins" autocomplete="off"></div>
+    <div class="field"><label>Frequency</label>
+      <div class="freq-grid">
+        <div class="fq sel" data-f="daily" onclick="selFreq(this)">Daily</div>
+        <div class="fq" data-f="weekdays" onclick="selFreq(this)">Weekdays only</div>
+        <div class="fq" data-f="weekly" onclick="selFreq(this)">Weekly</div>
+        <div class="fq" data-f="biweekly" onclick="selFreq(this)">Biweekly</div>
+        <div class="fq" data-f="monthly" onclick="selFreq(this)">Monthly</div>
+        <div class="fq" data-f="custom" onclick="selFreq(this)">Every N days</div>
+      </div>
+    </div>
+    <div class="field hidden" id="custom-field"><label>Every how many days?</label><input type="number" id="m-days" min="1" max="365" value="3" style="width:100px"></div>
+    <div class="field"><label>Category</label>
+      <div class="freq-grid" id="cat-picker">${getCats().map((c,i)=>`<div class="fq ${i===0?'sel':''}" data-cat="${c.key}" onclick="selCat(this)">${c.icon} ${c.key}</div>`).join('')}</div>
+    </div>
+    <div class="field"><label>Assign to</label>
+      <div class="freq-grid" id="person-picker">${[{id:'',name:'Anyone'},...getPeople()].map((p,i)=>`<div class="fq ${i===0?'sel':''}" data-person="${p.id||''}" onclick="selPerson(this)">${p.id?avatarHtml(p.id,16)+' ':''} ${esc(p.name)}</div>`).join('')}</div>
+    </div>
+    <div class="field"><label>Reminder time <span style="color:var(--hint);font-weight:400">(optional — shows banner when app is open)</span></label><input type="time" id="m-reminder"></div>
+    <div class="field"><label>End date <span style="color:var(--hint);font-weight:400">(optional — task stops after this date)</span></label><input type="date" id="m-enddate" min="${todayISO}"></div>`;
+    selF='daily'; selC=getCats()[0]?.key||'Other'; selPersonId='';
+  } else if(mode==='note'){
+    body=`<div class="field"><label>Note</label><textarea id="m-note" placeholder="Write something…"></textarea></div>`;
+  } else if(mode==='shopitem'){
+    const cats=['Produce','Dairy','Meat','Bakery','Frozen','Drinks','Snacks','Household','Other'];
+    body=`<div class="field"><label>Item name</label><input type="text" id="m-shopname" placeholder="e.g. Olive oil" autocomplete="off"></div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">
+      <div class="field"><label>Qty</label><input type="text" id="m-shopqty" placeholder="e.g. 2" autocomplete="off"></div>
+      <div class="field"><label>Category</label><select id="m-shopcat">${cats.map(c=>`<option>${c}</option>`).join('')}</select></div>
+    </div>
+    <div class="field" style="display:flex;align-items:center;gap:8px">
+      <input type="checkbox" id="m-staple" style="width:18px;height:18px;flex-shrink:0">
+      <label for="m-staple" style="font-size:13px;color:var(--text);font-weight:400;margin:0">Mark as staple (always buy — will stay on list)</label>
+    </div>`;
+  } else if(mode==='shoplist'){
+    body=`<div class="field"><label>List name</label><input type="text" id="m-listname" placeholder="e.g. Hardware store" autocomplete="off"></div>`;
+  } else if(mode==='newperson'){
+    const PCOLORS=['Purple','Teal','Coral','Pink'];
+    body=`<div class="field"><label>Name</label><input type="text" id="m-pname" placeholder="e.g. Alex" autocomplete="off"></div>
+    <div class="field"><label>Initials (1-2 letters)</label><input type="text" id="m-pinitials" maxlength="2" placeholder="e.g. AL" autocomplete="off" style="width:80px"></div>
+    <div class="field"><label>Color</label>
+      <div class="freq-grid">
+        ${PCOLORS.map((c,i)=>`<div class="fq ${i===0?'sel':''}" data-pcolor="${i}" onclick="selPColor(this)"><span class="avatar av-${i+1}" style="width:18px;height:18px;font-size:8px;display:inline-flex;vertical-align:middle;margin-right:4px">A</span>${c}</div>`).join('')}
+      </div>
+    </div>`;
+    selPColor_=0;
+  } else if(mode==='newcat'){
+    const EMOJIS=['🏠','🌿','🐾','💊','🔧','🚗','📚','💼','🎮','🧘','🏋️','🛁','🪴','🧺','🍽️','💡','🗑️','🪟','🏃','🎨'];
+    body=`<div class="field"><label>Category name</label><input type="text" id="m-catname" placeholder="e.g. Garden" autocomplete="off"></div>
+    <div class="field"><label>Pick an icon</label>
+      <div style="display:grid;grid-template-columns:repeat(5,1fr);gap:6px" id="emoji-grid">
+        ${EMOJIS.map(e=>`<div class="fq" data-emoji="${e}" onclick="selEmoji(this)" style="font-size:20px;padding:8px;text-align:center">${e}</div>`).join('')}
+      </div>
+    </div>`;
+    selEmoji(null,'🏠');
+  }
+  document.getElementById('sheet-body').innerHTML=body;
+  const ov=document.getElementById('overlay');
+  ov.classList.remove('bottom','center');
+  ov.classList.add(['shoplist','shopitem','newcat','newperson'].includes(mode)?'center':'bottom');
+  ov.classList.add('open');
+  setTimeout(()=>{ const f=document.querySelector('#sheet-body input,#sheet-body textarea'); if(f)f.focus(); },100);
+}
+
+function openMealEdit(key, slot){
+  sheetMode='meal';
+  if(!DB.weekMeals) DB.weekMeals={};
+  window._mealKey=key;
+  const cur=DB.weekMeals[key]||'';
+  const slotName=slot||key.split('|')[1]||'Meal';
+  document.getElementById('sheet-title').textContent='Edit '+slotName;
+  document.getElementById('sheet-body').innerHTML=`<div class="field"><label>What are you having?</label><input type="text" id="m-meal" value="${esc(cur)}" placeholder="e.g. Grilled chicken salad" autocomplete="off"></div>`;
+  const ov2=document.getElementById('overlay');
+  ov2.classList.remove('bottom','center');
+  ov2.classList.add('center');
+  ov2.classList.add('open');
+  setTimeout(()=>{ const f=document.getElementById('m-meal'); if(f){f.focus();f.select();} },100);
+}
+
+function selFreq(el){
+  document.querySelectorAll('[data-f]').forEach(b=>b.classList.remove('sel'));
+  el.classList.add('sel'); selF=el.dataset.f;
+  const cf=document.getElementById('custom-field');
+  if(cf) cf.classList.toggle('hidden',selF!=='custom');
+}
+function selCat(el){
+  document.querySelectorAll('[data-cat]').forEach(b=>b.classList.remove('sel'));
+  el.classList.add('sel'); selC=el.dataset.cat;
+}
+let selEmoji_ = '🏠';
+function selPColor(el){
+  document.querySelectorAll('[data-pcolor]').forEach(b=>b.classList.remove('sel'));
+  el.classList.add('sel'); selPColor_=parseInt(el.dataset.pcolor)||0;
+}
+function selPerson(el){
+  document.querySelectorAll('[data-person]').forEach(b=>b.classList.remove('sel'));
+  el.classList.add('sel'); selPersonId=el.dataset.person||'';
+}
+function selEmoji(el, def){
+  if(def){ selEmoji_=def; return; }
+  document.querySelectorAll('[data-emoji]').forEach(b=>b.classList.remove('sel'));
+  el.classList.add('sel'); selEmoji_=el.dataset.emoji;
+}
+
+function saveSheet(){
+  if(sheetMode==='adhoc'){
+    const name=(document.getElementById('m-name')||{}).value?.trim();
+    if(!name) return;
+    const dueDate=(document.getElementById('m-duedate')||{}).value||null;
+    DB.adhoc.push({id:DB.nextId++,name,done:false,created:new Date().toISOString(),dueDate});
+  } else if(sheetMode==='recurring'){
+    const name=(document.getElementById('m-name')||{}).value?.trim();
+    if(!name) return;
+    const days=selF==='custom'?(parseInt(document.getElementById('m-days').value)||7):null;
+    const endDate=(document.getElementById('m-enddate')||{}).value||null;
+    const reminder=(document.getElementById('m-reminder')||{}).value||null;
+    DB.recurring.push({id:DB.nextId++,name,freq:selF,days,lastDone:null,endDate,cat:selC||'Other',person:selPersonId||null,reminder});
+  } else if(sheetMode==='note'){
+    const text=(document.getElementById('m-note')||{}).value?.trim();
+    if(!text) return;
+    DB.notes.push({text,created:new Date().toISOString()});
+  } else if(sheetMode==='shopitem'){
+    const name=(document.getElementById('m-shopname')||{}).value?.trim();
+    if(!name) return;
+    const qty=(document.getElementById('m-shopqty')||{}).value?.trim()||'';
+    const cat=(document.getElementById('m-shopcat')||{}).value||'Other';
+    if(!DB.lists) DB.lists=[];
+    const list=DB.lists.find(l=>l.id===DB.activeList);
+    const staple=!!(document.getElementById('m-staple')||{}).checked;
+    if(list) list.items.push({id:'i'+DB.nextId++,name,qty,cat,got:false,staple});
+  } else if(sheetMode==='shoplist'){
+    const name=(document.getElementById('m-listname')||{}).value?.trim();
+    if(!name) return;
+    const id='l'+DB.nextId++;
+    if(!DB.lists) DB.lists=[];
+    DB.lists.push({id,name,items:[]});
+    DB.activeList=id;
+  } else if(sheetMode==='newperson'){
+    const name=(document.getElementById('m-pname')||{}).value?.trim();
+    if(!name) return;
+    const initials=((document.getElementById('m-pinitials')||{}).value?.trim()||name[0]).slice(0,2).toUpperCase();
+    if(!DB.people) DB.people=[];
+    DB.people.push({id:'p'+DB.nextId++,name,initials,color:selPColor_||0});
+  } else if(sheetMode==='newcat'){
+    const name=(document.getElementById('m-catname')||{}).value?.trim();
+    if(!name) return;
+    if(!DB.cats) DB.cats=[...DEFAULT_CATS];
+    if(DB.cats.find(c=>c.key.toLowerCase()===name.toLowerCase())) return;
+    DB.cats.push({key:name,icon:selEmoji_||'📋'});
+  } else if(sheetMode==='meal'){
+    if(!DB.weekMeals) DB.weekMeals={};
+    const name=(document.getElementById('m-meal')||{}).value?.trim()||'';
+    if(name) DB.weekMeals[window._mealKey]=name;
+    else delete DB.weekMeals[window._mealKey];
+  }
+  persist(); closeSheet(); renderAll();
+}
+
+function closeSheet(){ document.getElementById('overlay').classList.remove('open'); }
+function maybeClose(e){ if(e.target===document.getElementById('overlay')) closeSheet(); }
+
+document.addEventListener('keydown',e=>{ if(e.key==='Escape') closeSheet(); if(e.key==='Enter'&&!e.shiftKey&&document.getElementById('overlay').classList.contains('open')){ e.preventDefault(); saveSheet(); } });
+
+renderAll();
+</script>
+</body>
+</html>
